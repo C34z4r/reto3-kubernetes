@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app-canary
+  namespace: reto3
+  labels:
+    app: demo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-app
+      version: v2-canary
+  template:
+    metadata:
+      labels:
+        app: demo-app
+        version: v2-canary
+    spec:
+      containers:
+      - name: web
+        image: demo-app:v2
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80

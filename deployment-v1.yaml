@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app
+  namespace: reto3
+  labels:
+    app: demo-app
+spec:
+  replicas: 4
+  minReadySeconds: 55
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: demo-app
+  template:
+    metadata:
+      labels:
+        app: demo-app
+        version: v2
+    spec:
+      containers:
+      - name: web
+        image: demo-app:v2
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80

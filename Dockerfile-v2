@@ -1,0 +1,8 @@
+FROM nginx:1.26-alpine
+
+# Copiar HTML personalizado para v2
+COPY html-v2/index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
